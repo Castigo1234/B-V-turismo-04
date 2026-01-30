@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BV Turismo - Sistema de Reservas
 
-## Getting Started
+## 🚌 Sobre o Projeto
 
-First, run the development server:
+Site de agência de turismo com sistema integrado de reservas e seleção de assentos.
+
+## ✅ Funcionalidades Implementadas
+
+- **Landing Page** com design moderno e responsivo
+- **Catálogo de Viagens** com detalhes e preços
+- **Modal de Reserva** com formulário completo
+- **Seletor Visual de Assentos** (assentos 1-8 reservados para equipe)
+- **Integração com Supabase** para persistência de dados
+- **Validação de Formulário** (CPF, Email, Telefone)
+
+## 🛠️ Tecnologias
+
+- Next.js 16+
+- TypeScript
+- TailwindCSS
+- Supabase
+- React Hook Form
+- Zod
+
+## 🚀 Como Executar
 
 ```bash
+# Instalar dependências
+npm install
+
+# Configurar variáveis de ambiente
+# Copie .env.local.example para .env.local e preencha as credenciais
+
+# Executar em desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Abrir http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Configuração do Supabase
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Consulte os arquivos na pasta do projeto:
+- `SUPABASE_SETUP.md` - Configuração inicial
+- `DB_UPDATE_SEATS.md` - SQL para colunas de assentos
+- `SUPABASE_RLS_FIX.md` - Políticas de segurança
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚠️ Pendências / TODO
 
-## Learn More
+- [ ] Revisar validação de CPF duplicado por viagem
+- [ ] Implementar sistema de confirmação por email
+- [ ] Criar dashboard administrativo
+- [ ] Adicionar opção de cancelamento de reserva
+- [ ] Implementar sistema de pagamento
 
-To learn more about Next.js, take a look at the following resources:
+## 📁 Estrutura de Pastas
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+├── app/
+│   ├── viagens/[id]/actions.ts   # Server Action de reservas
+│   └── page.tsx                  # Página principal
+├── components/
+│   ├── BusSeatSelector.tsx       # Seletor de assentos
+│   ├── BookingForm.tsx           # Formulário de reserva
+│   └── TravelModal.tsx           # Modal de viagem
+├── data/
+│   └── travels.ts                # Dados das viagens
+└── lib/
+    ├── supabase.ts               # Cliente Supabase
+    └── getOccupiedSeats.ts       # Busca assentos ocupados
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📝 Licença
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Projeto privado - BV Turismo © 2026

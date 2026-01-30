@@ -27,6 +27,7 @@ export interface Travel {
     schedule: TravelSchedule;
     link: string;
     image: string;
+    busSeats: number;
     multiDate?: boolean;
     dates?: TravelDate[];
 }
@@ -40,6 +41,7 @@ export const travels: Travel[] = [
         price: '299,90',
         conditions: 'Crianças de colo até 5 anos não pagam',
         image: '/assets/img/destinos/paraty-01.jpg',
+        busSeats: 46,
         included: [
             { icon: 'bus', text: 'Ônibus Executivo' },
             { icon: 'utensils', text: 'Lanche de Cortesia' },
@@ -64,6 +66,7 @@ export const travels: Travel[] = [
         price: '180,00',
         conditions: 'Crianças de colo até 5 anos não pagam',
         image: '/assets/img/destinos/copacabana.jpg',
+        busSeats: 46,
         included: [
             { icon: 'bus', text: 'Ônibus Semi-Leito' },
             { icon: 'utensils', text: 'Kit Lanche' },
@@ -88,6 +91,7 @@ export const travels: Travel[] = [
         price: '99,90',
         conditions: 'Crianças de colo até 5 anos não pagam',
         image: '/assets/img/destinos/festa-uva-oficial.jpg',
+        busSeats: 30,
         included: [
             { icon: 'wine-bottle', text: 'Vila do Vinho' },
             { icon: 'cheese', text: 'Espaço Deguste Jundiaí' },
@@ -114,6 +118,7 @@ export const travels: Travel[] = [
         price: '220,00',
         conditions: 'Crianças de colo até 5 anos não pagam',
         image: '/assets/img/destinos/campos-do-jordao.jpg',
+        busSeats: 30,
         multiDate: true,
         dates: [
             {
